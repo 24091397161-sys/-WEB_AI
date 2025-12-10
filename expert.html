@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Kerusakan Pada Laptop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <div class="header">
+            <h1>DiagnoTech Laptop</h1>
+            <p>Sistem cerdas untuk menganalisis gejala dan mendeteksi kerusakan laptop dengan cepat, akurat, dan
+                otomatis</p>
+        </div>
+
+        <!-- Fase 1: Pilih Gejala -->
+        <div id="symptom-phase" class="phase active">
+            <div class="card">
+                <h2>Langkah 1: Pilih Gejala Anda</h2>
+                <p class="subtitle">Pilih semua gejala yang dialami laptop Anda:</p>
+
+                <div class="symptoms-grid">
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="hot">
+                        <span>Laptop terasa panas</span>
+                    </label>
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="slow">
+                        <span>Performa lambat</span>
+                    </label>
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="fan-noise">
+                        <span>Kipas membuat suara bising</span>
+                    </label>
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="shutdowns">
+                        <span>Mati mendadak</span>
+                    </label>
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="crash">
+                        <span>Sistem crash sering</span>
+                    </label>
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="lag">
+                        <span>Layar lag atau freeze</span>
+                    </label>
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="battery">
+                        <span>Baterai cepat habis</span>
+                    </label>
+                    <label class="symptom-item">
+                        <input type="checkbox" name="symptoms" value="blue-screen">
+                        <span>Blue screen error</span>
+                    </label>
+                </div>
+
+                <button id="analyze-btn" class="btn btn-primary" onclick="analyzeSymptoms()">
+                    Analisis Gejala →
+                </button>
+            </div>
+        </div>
+
+        <!-- Fase 2: Pertanyaan Diagnosis -->
+        <div id="candidate-phase" class="phase">
+            <div class="card">
+                <h2>Langkah 2: Pertanyaan Diagnosis</h2>
+                <p id="analyzing-condition" class="subtitle">Menganalisis kondisi...</p>
+
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text" class="progress-text"></p>
+
+                <div class="question-container">
+                    <p id="current-question" class="current-question"></p>
+                    <p id="question-counter" class="question-counter"></p>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-yes" onclick="answerYes()">Ya</button>
+                    <button class="btn btn-no" onclick="answerNo()">Tidak</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fase 3: Hasil Diagnosis -->
+        <div id="diagnosis-phase" class="phase">
+            <div class="card">
+                <div class="diagnosis-header">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h2>Hasil Diagnosis</h2>
+                        <p class="subtitle">Berdasarkan gejala dan jawaban Anda</p>
+                    </div>
+                </div>
+
+                <div class="diagnosis-result">
+                    <div>
+                        <p class="result-label">Masalah yang Teridentifikasi</p>
+                        <p id="condition-name" class="result-value"></p>
+                    </div>
+
+                    <div class="result-grid">
+                        <div>
+                            <p class="result-label">Tingkat Kepercayaan</p>
+                            <p id="confidence-level" class="result-value confidence"></p>
+                        </div>
+                        <div>
+                            <p class="result-label">Tingkat Keparahan</p>
+                            <p id="severity-level" class="result-value"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recommendation-box" class="recommendation-box">
+                    <div class="recommendation-header">
+                        <span class="alert-icon">⚠️</span>
+                        <p class="recommendation-title">Tindakan yang Direkomendasikan:</p>
+                    </div>
+                    <p id="recommendation-text" class="recommendation-text"></p>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="viewHistory()">Lihat Riwayat Diagnosis</button>
+                    <button class="btn btn-primary" onclick="reset()">Mulai Diagnosis Baru</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagnosis History -->
+        <div id="history-phase" class="phase">
+            <div class="card">
+                <h2>Riwayat Diagnosis</h2>
+                <p class="subtitle">Diagnosis yang telah dilakukan sebelumnya</p>
+
+                <div id="history-list" class="history-list">
+                    <!-- History items will be loaded here -->
+                </div>
+
+                <button class="btn btn-secondary" onclick="backToDiagnosis()">Kembali ke Diagnosis</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script_db_frontend.js"></script>
+</body>
+
+</html>
